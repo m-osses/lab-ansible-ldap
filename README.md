@@ -231,4 +231,8 @@ Este código **no se probó todavía contra el lab**.
 | `realm join` falla con error de Kerberos o de reloj | Hora desincronizada: `chronyc sources` en el Linux, `w32tm /query /status` en el DC |
 | El usuario de dominio entra pero no tiene home | `pam_mkhomedir` no se habilitó: revisar `/etc/pam.d/common-session` |
 
-**Seguridad:** el join usa la cuenta Administrator por simplicidad. En algo que no sea un lab conviene una cuenta dedicada con permiso delegado solo para crear equipos en `OU=Servers`.
+**Seguridad:** el join usa la cuenta Administrator por simplicidad. En algo que no sea un lab conviene una cuenta dedicada con permiso delegado solo para crear equipos en `OU=Servers`: los permisos exactos están en el [runbook](runbook-linux-ad.md#permisos-de-la-cuenta-de-ad-que-hace-el-join).
+
+## Runbooks
+
+- [Unir cualquier Linux a Active Directory](runbook-linux-ad.md): runbook genérico (Debian/Ubuntu y RHEL), paso a paso con comandos, y los permisos mínimos de la cuenta que hace el join.
